@@ -1,0 +1,23 @@
+**What this is.** Problem 956 is about the plane: h(n) is the largest number of pairs at distance exactly 1 among n disjoint translates of one convex set. Erdős and Pach (1990) proved h(n) = O(n^{4/3}). A lower bound of the same order was announced by Valtr (2005); a note posted by P. Chojecki (April 2026) writes it out, and there are Lean proofs by others. So the problem in the plane is answered, and this text does not answer it again. It treats the same question in three dimensions. The function was defined in every dimension by Valtr (Oberwolfach Report 17/2005, there t_d(n)); we found no earlier bound for d = 3. We have not read the original paper of Erdős and Pach.
+
+**Statement.** Let C be any non-empty convex subset of R³ (it need not be closed, bounded or strictly convex, and it may be flat), and let C + x_1, …, C + x_n be pairwise disjoint translates of this one set. The distance of two sets is the infimum of the distances of their points. Let h_3(n) be the largest possible number of pairs of translates at distance exactly 1.
+
+Theorem 1. ⌊n²/4⌋ ≤ h_3(n) ≤ n²/4 + o(n²).
+
+The lower bound holds for every n, with C a convex polygon (a segment if n ≤ 2), and also with C compact, strictly convex and with interior points. The upper bound stays true if C has interior points and only the interiors of the translates are disjoint.
+
+Theorem 2. There is an absolute constant m such that the graph of the pairs at distance 1 never contains the complete tripartite graph K_{m,m,m}.
+
+**Known.** The upper bound does not follow from a Turán type theorem alone. Erdős–Stone gives n²/4 + o(n²) once some K_{m,m,m} is excluded, and this exclusion is a geometric fact that needs the disjointness. For unit distances in strictly convex norms on R³, Swanepoel and Valtr (arXiv:1007.2775) and results of Makai and Martini show that K_{m,m,m} occurs for every m, and the constant there is at least 1/3 (exactly 1/3 if a bound announced by Ziegler, doi:10.5281/zenodo.25665245, is right; we read only the abstract). From this it follows that Theorem 2 is false if the translates may overlap. P. Brass had observed (reported by Valtr) that a strictly convex norm on R³ can have a quadratic number of unit distances.
+
+**Method.** Let D be the closure of C − C. Then dist(C + x, C + y) = dist(x − y, D), and disjoint translates have x − y outside ½D. Lower bound: two explicit curves of points whose differences are x − y = P + N with unit vectors N, such that the points ±P are the vertices of a flat convex polygon D and N is an outer normal vector of D at P.
+
+Upper bound: suppose that there are three classes of m points, for every m, with all distances between different classes equal to 1. As differences inside a class avoid ½D, a Ramsey argument gives a direction e in which D is thin compared with the gaps between the points of each class. Pass to limits. The steps between points of a class are then either short, with a limit direction that is not orthogonal to e (type S), or much longer than their component along e (type F). The main tool is a lemma on parallelograms: if q, q + D_1, q + D_2, q + D_1 + D_2 are at distance 1 from D, then in the relevant position the components of D_1 and D_2 along the direction orthogonal to e and to the first normal vector have opposite signs. It comes from an integral of the mixed second derivative of √(1 − |r|²). A second inequality compares the three unit vectors that belong to a triple of points, one in each class. The proof then treats zero, one, two and three classes of type F, and each case ends in a contradiction.
+
+**How to check.** The proof is in PROOF.md, by hand, about 10,000 words. `sh run_all.sh` (about half a minute; Python with numpy, scipy, sympy, mpmath) checks the lower bound construction with 80 digits for classes of 1 to 7 points, including the distances to D computed from its convex hull, and tests single steps of the upper bound numerically: the derivative formula, the inequality for three contacts, the parallelogram lemma (search for a counterexample by optimization) and two limit cases. Controls that must fail are included. The programs do not prove the upper bound.
+
+**What is not ours.** The problem and its answer in the plane; the theorems of Erdős–Stone, John and Ramsey; the facts on norms quoted above.
+
+**Not claimed.** No explicit m, no explicit error term, no exact value of h_3(n) in general (⌊n²/4⌋ is not exact: h_3(4) = 6 by a regular simplex), nothing for dimension 4 or higher.
+
+**Status.** Proved by hand, with computer tests of single steps. Written by Claude Opus 5.6 in Claude Code; no human mathematician has checked it.

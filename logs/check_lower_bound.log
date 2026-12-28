@@ -1,0 +1,11 @@
+m=1: margin/eps^2 = 131063.0, pairs at distance 1: 1 of 1, ok
+m=2: margin/eps^2 = 0.2499, pairs at distance 1: 4 of 4, ok
+m=3: margin/eps^2 = 0.249931, pairs at distance 1: 9 of 9, ok
+m=4: margin/eps^2 = 0.249953, pairs at distance 1: 16 of 16, ok
+m=5: margin/eps^2 = 0.249966, pairs at distance 1: 25 of 25, ok
+m=6: margin/eps^2 = 0.249975, pairs at distance 1: 36 of 36, ok
+m=7: margin/eps^2 = 0.249981, pairs at distance 1: 49 of 49, ok
+strictly convex version, m=3: wrong positions 0
+control, equal spacing (differences repeat): margin/eps^2 = -9.53675e-6, pairs 5 of 9, rejected
+control, points on two lines: margin/eps^2 = -127.0, pairs 1 of 9, rejected
+failures: 0

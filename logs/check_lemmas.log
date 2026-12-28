@@ -1,0 +1,12 @@
+A: mixed derivative of sqrt(1-|r|^2) equals -B/beta -> ok
+A control: wrong sign rejected -> ok
+B (1),(5),(6): smallest slack -1.4e-14 -> ok
+B Lemma 5: 14670 triples, smallest slack -2.1e-14 -> ok
+B control 1: with right side 0 the inequality fails in 641 of these triples -> ok
+B control 2: without lambda, kappa >= 0 it fails in 9453 triples -> ok
+C a=0.0: 15 admissible end points, largest min(A_1, A_2) = -3.5e-03 -> ok
+C a=0.02: 20 admissible end points, largest min(A_1, A_2) = -1.9e-02 -> ok
+C control: with z_0 >= -0.95 allowed: largest min(A_1, A_2) = 0.47 -> ok
+D 6.1: 179 configurations with z13 = z12 + z23, cone failures 0, smallest value 2.14e+00 -> ok
+D section 7: 5000 configurations, smallest n_b.T = 1.69e-01 -> ok
+failures: 0
